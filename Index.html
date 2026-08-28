@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Otaku Stream</title>
+
+<style>
+:root{
+  --bg:#090a10;
+  --panel:#12131c;
+  --panel2:#181a26;
+  --purple:#7c5cff;
+  --pink:#ff5c8a;
+  --text:#ffffff;
+  --muted:#9a9aaa;
+  --border:#292b38;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+
+/* BACKGROUND */
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(circle at 10% 10%,rgba(124,92,255,.18),transparent 30%),
+    radial-gradient(circle at 90% 30%,rgba(255,92,138,.12),transparent 30%),
+    radial-gradient(circle at 50% 100%,rgba(124,92,255,.12),transparent 35%);
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(
+    135deg,
+    rgba(255,255,255,.015) 1px,
+    transparent 1px
+  );
+  background-size:30px 30px;
+}
+
+/* HEADER */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+
+  padding:16px 5%;
+  background:rgba(9,10,16,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+.logo{
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:.5px;
+
+  background:linear-gradient(
+    90deg,
+    var(--purple),
+    var(--pink)
+  );
+
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+nav{
+  display:flex;
+  gap:22px;
+}
+
+nav button{
+  background:none;
+  border:none;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:14px;
+}
+
+nav button:hover{
+  color:white;
+}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.lang-btn,
+.fav-btn{
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:white;
+  padding:9px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+  min-height:420px;
+  display:flex;
+  align-items:center;
+
+  padding:70px 7%;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(9,10,16,.98),
+      rgba(9,10,16,.72),
+      rgba(9,10,16,.3)
+    );
+}
+
+.hero-content{
+  max-width:650px;
+}
+
+.badge{
+  display:inline-block;
+  padding:7px 13px;
+  border-radius:30px;
+
+  background:rgba(124,92,255,.15);
+  border:1px solid rgba(124,92,255,.5);
+
+  color:#b7aaff;
+  font-size:12px;
+}
+
+.hero h1{
+  margin-top:18px;
+  font-size:55px;
+  line-height:1.05;
+}
+
+.hero h1 span{
+  color:var(--pink);
+}
+
+.hero p{
+  margin-top:18px;
+  color:var(--muted);
+  line-height:1.7;
+  max-width:600px;
+}
+
+.hero-buttons{
+  margin-top:28px;
+  display:flex;
+  gap:12px;
+}
+
+.primary-btn{
+  padding:13px 20px;
+  border:none;
+  border-radius:9px;
+  cursor:pointer;
+
+  background:linear-gradient(
+    90deg,
+    var(--purple),
+    var(--pink)
+  );
+
+  color:white;
+  font-weight:bold;
+}
+
+.secondary-btn{
+  padding:13px 20px;
+  border-radius:9px;
+  border:1px solid var(--border);
+
+  background:var(--panel);
+  color:white;
+  cursor:pointer;
+}
+
+/* SEARCH */
+
+.search-area{
+  max-width:1100px;
+  margin:0 auto;
+  padding:30px 20px;
+}
+
+.search-box{
+  display:flex;
+  gap:10px;
+}
+
+.search-box input{
+  width:100%;
+  padding:15px 18px;
+
+  background:var(--panel);
+  border:1px solid var(--border);
+
+  color:white;
+  border-radius:10px;
+  outline:none;
+}
+
+.search-box input:focus{
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(124,92,255,.15);
+}
+
+/* GENRES */
+
+.genre-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+
+  margin-top:20px;
+}
+
+.genre{
+  padding:8px 14px;
+  border-radius:20px;
+
+  border:1px solid var(--border);
+  background:var(--panel);
+
+  color:var(--muted);
+  cursor:pointer;
+}
+
+.genre.active,
+.genre:hover{
+  color:white;
+
+  background:linear-gradient(
+    90deg,
+    var(--purple),
+    var(--pink)
+  );
+
+  border-color:transparent;
+}
+
+/* CONTENT */
+
+.container{
+  max-width:1300px;
+  margin:auto;
+  padding:20px;
+}
+
+.section-title{
+  margin:30px 0 20px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.section-title h2{
+  font-size:25px;
+}
+
+.result-count{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* GRID */
+
+.anime-grid{
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fill,minmax(190px,1fr));
+
+  gap:18px;
+}
+
+.card{
+  background:var(--panel);
+
+  border:1px solid var(--border);
+  border-radius:14px;
+
+  overflow:hidden;
+  cursor:pointer;
+
+  transition:
+    transform .25s,
+    border-color .25s,
+    box-shadow .25s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  border-color:var(--purple);
+
+  box-shadow:
+  0 18px 40px rgba(0,0,0,.4);
+}
+
+.poster{
+  height:270px;
+  overflow:hidden;
+  background:#222;
+}
+
+.poster img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  transition:transform .4s;
+}
+
+.card:hover img{
+  transform:scale(1.08);
+}
+
+.card-info{
+  padding:14px;
+}
+
+.card-title{
+  font-size:15px;
+  font-weight:bold;
+
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.card-meta{
+  margin-top:9px;
+
+  display:flex;
+  justify-content:space-between;
+
+  color:var(--muted);
+  font-size:12px;
+}
+
+.score{
+  color:#ffd369;
+}
+
+/* PAGINATION */
+
+.pagination{
+  margin:40px 0;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+}
+
+.pagination button{
+  min-width:40px;
+  height:40px;
+
+  padding:0 12px;
+
+  border-radius:8px;
+  border:1px solid var(--border);
+
+  background:var(--panel);
+  color:white;
+
+  cursor:pointer;
+}
+
+.pagination button.active{
+  background:
+  linear-gradient(
+    90deg,
+    var(--purple),
+    var(--pink)
+  );
+
+  border:none;
+}
+
+.pagination button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+/* MODAL */
+
+.modal{
+  display:none;
+
+  position:fixed;
+  inset:0;
+  z-index:500;
+
+  background:rgba(0,0,0,.78);
+
+  padding:20px;
+
+  align-items:center;
+  justify-content:center;
+}
+
+.modal.show{
+  display:flex;
+}
+
+.modal-box{
+  width:min(950px,100%);
+  max-height:90vh;
+
+  overflow-y:auto;
+
+  background:#12131c;
+  border:1px solid var(--border);
+
+  border-radius:18px;
+  padding:25px;
+
+  position:relative;
+}
+
+.close{
+  position:absolute;
+
+  top:14px;
+  right:18px;
+
+  font-size:30px;
+  cursor:pointer;
+  color:var(--muted);
+}
+
+.modal-content{
+  display:grid;
+
+  grid-template-columns:280px 1fr;
+  gap:28px;
+}
+
+.modal-poster{
+  width:100%;
+  border-radius:12px;
+}
+
+.modal-info h1{
+  font-size:32px;
+  padding-right:35px;
+}
+
+.modal-info p{
+  margin-top:15px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.tags{
+  margin-top:15px;
+
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.tag{
+  padding:6px 11px;
+
+  background:#20222e;
+  border-radius:20px;
+
+  font-size:12px;
+}
+
+.action-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+
+  margin-top:22px;
+}
+
+.watch-btn,
+.trailer-btn{
+  padding:12px 17px;
+
+  border:none;
+  border-radius:8px;
+
+  cursor:pointer;
+  text-decoration:none;
+
+  color:white;
+}
+
+.watch-btn{
+  background:
+  linear-gradient(
+    90deg,
+    var(--purple),
+    var(--pink)
+  );
+}
+
+.trailer-btn{
+  background:#252734;
+}
+
+/* EPISODES */
+
+.episodes{
+  margin-top:28px;
+}
+
+.episode-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+
+  margin-top:12px;
+}
+
+.episode{
+  padding:9px 13px;
+
+  border:none;
+  border-radius:7px;
+
+  background:#20222e;
+  color:white;
+
+  cursor:pointer;
+}
+
+.episode:hover,
+.episode.active{
+  background:var(--purple);
+}
+
+/* FAVOURITES */
+
+.favourite{
+  color:#ff719d;
+}
+
+/* FOOTER */
+
+footer{
+  margin-top:70px;
+  padding:30px 20px;
+
+  text-align:center;
+
+  color:var(--muted);
+  border-top:1px solid var(--border);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+
+  nav{
+    display:none;
+  }
+
+  .hero h1{
+    font-size:40px;
+  }
+
+  .modal-content{
+    grid-template-columns:1fr;
+  }
+
+  .modal-poster{
+    max-width:240px;
+  }
+
+}
+
+@media(max-width:500px){
+
+  .hero{
+    min-height:370px;
+    padding:50px 25px;
+  }
+
+  .hero h1{
+    font-size:34px;
+  }
+
+  .anime-grid{
+    grid-template-columns:
+    repeat(2,1fr);
+    gap:10px;
+  }
+
+  .poster{
+    height:220px;
+  }
+
+  .card-info{
+    padding:10px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">OTAKU STREAM</div>
+
+  <nav>
+    <button onclick="showAll()">Home</button>
+    <button onclick="showAll()">Anime List</button>
+    <button onclick="showFavourites()">My List</button>
+  </nav>
+
+  <div class="header-right">
+    <button class="fav-btn" onclick="showFavourites()">
+      ❤️
+    </button>
+
+    <button class="lang-btn" id="langBtn">
+      EN
+    </button>
+  </div>
+
+</header>
+
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="badge">
+      ✦ OTAKU STREAM
+    </div>
+
+    <h1>
+      Find Your Next
+      <span>Favorite Anime</span>
+    </h1>
+
+    <p>
+      Search anime, explore genres, discover popular titles
+      and build your own anime collection.
+    </p>
+
+    <div class="hero-buttons">
+
+      <button
+        class="primary-btn"
+        onclick="document.getElementById('searchInput').focus()"
+      >
+        🔍 Search Anime
+      </button>
+
+      <button
+        class="secondary-btn"
+        onclick="showAll()"
+      >
+        Browse All
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<div class="search-area">
+
+  <div class="search-box">
+
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search anime title..."
+    >
+
+  </div>
+
+
+  <div class="genre-bar">
+
+    <button class="genre active" data-genre="All">
+      All
+    </button>
+
+    <button class="genre" data-genre="Action">
+      Action
+    </button>
+
+    <button class="genre" data-genre="Adventure">
+      Adventure
+    </button>
+
+    <button class="genre" data-genre="Comedy">
+      Comedy
+    </button>
+
+    <button class="genre" data-genre="Fantasy">
+      Fantasy
+    </button>
+
+    <button class="genre" data-genre="Romance">
+      Romance
+    </button>
+
+    <button class="genre" data-genre="Shounen">
+      Shounen
+    </button>
+
+  </div>
+
+</div>
+
+
+<main class="container">
+
+  <div class="section-title">
+
+    <h2 id="sectionTitle">
+      Trending Anime
+    </h2>
+
+    <span
+      class="result-count"
+      id="resultCount"
+    >
+      Loading...
+    </span>
+
+  </div>
+
+
+  <div
+    class="anime-grid"
+    id="animeGrid"
+  ></div>
+
+
+  <div
+    class="pagination"
+    id="pagination"
+  ></div>
+
+</main>
+
+
+<!-- MODAL -->
+
+<div
+  class="modal"
+  id="animeModal"
+>
+
+  <div class="modal-box">
+
+    <span
+      class="close"
+      onclick="closeModal()"
+    >
+      ×
+    </span>
+
+    <div
+      class="modal-content"
+      id="modalContent"
+    ></div>
+
+  </div>
+
+</div>
+
+
+<footer>
+  © 2026 Otaku Stream
+  <br>
+  Built for anime discovery.
+</footer>
+
+
+<script>
+
+/* =========================
+   ANIME DATA
+========================= */
+
+const animeList = [
+
+{
+id:1,
+title:"Attack on Titan",
+genre:["Action","Shounen"],
+score:9.1,
+episodes:89,
+image:"https://cdn.myanimelist.net/images/anime/10/47347.jpg",
+description:"Humanity fights for survival against terrifying Titans behind enormous walls.",
+trailer:"https://www.youtube.com/results?search_query=Attack+on+Titan+official+trailer"
+},
+
+{
+id:2,
+title:"Death Note",
+genre:["Mystery","Shounen"],
+score:9.0,
+episodes:37,
+image:"https://cdn.myanimelist.net/images/anime/9/9453.jpg",
+description:"A brilliant student discovers a notebook that can kill anyone whose name is written inside.",
+trailer:"https://www.youtube.com/results?search_query=Death+Note+official+trailer"
+},
+
+{
+id:3,
+title:"Demon Slayer",
+genre:["Action","Fantasy","Shounen"],
+score:8.7,
+episodes:55,
+image:"https://cdn.myanimelist.net/images/anime/1286/99889.jpg",
+description:"Tanjiro begins a dangerous journey to save his sister and fight demons.",
+trailer:"https://www.youtube.com/results?search_query=Demon+Slayer+official+trailer"
+},
+
+{
+id:4,
+title:"One Piece",
+genre:["Adventure","Action","Shounen"],
+score:9.0,
+episodes:1100,
+image:"https://cdn.myanimelist.net/images/anime/6/73245.jpg",
+description:"Monkey D. Luffy travels across the seas searching for the legendary One Piece treasure.",
+trailer:"https://www.youtube.com/results?search_query=One+Piece+official+trailer"
+},
+
+{
+id:5,
+title:"Naruto",
+genre:["Action","Adventure","Shounen"],
+score:8.4,
+episodes:220,
+image:"https://cdn.myanimelist.net/images/anime/13/17405.jpg",
+description:"A young ninja dreams of becoming the strongest leader of his village.",
+trailer:"https://www.youtube.com/results?search_query=Naruto+official+trailer"
+},
+
+{
+id:6,
+title:"Jujutsu Kaisen",
+genre:["Action","Fantasy","Shounen"],
+score:8.6,
+episodes:47,
+image:"https://cdn.myanimelist.net/images/anime/1171/109222.jpg",
+description:"Yuji enters a dangerous world of cursed spirits and powerful sorcerers.",
+trailer:"https://www.youtube.com/results?search_query=Jujutsu+Kaisen+official+trailer"
+},
+
+{
+id:7,
+title:"Solo Leveling",
+genre:["Action","Fantasy"],
+score:8.5,
+episodes:25,
+image:"https://cdn.myanimelist.net/images/anime/1813/142438.jpg",
+description:"The weakest hunter begins an incredible journey toward becoming the strongest.",
+trailer:"https://www.youtube.com/results?search_query=Solo+Leveling+official+trailer"
+},
+
+{
+id:8,
+title:"Spy x Family",
+genre:["Comedy","Action"],
+score:8.5,
+episodes:37,
+image:"https://cdn.myanimelist.net/images/anime/1441/122795.jpg",
+description:"A spy creates a fake family without knowing that every family member has a secret.",
+trailer:"https://www.youtube.com/results?search_query=Spy+x+Family+official+trailer"
+},
+
+{
+id:9,
+title:"Your Name",
+genre:["Romance","Fantasy"],
+score:8.8,
+episodes:1,
+image:"https://cdn.myanimelist.net/images/anime/5/87048.jpg",
+description:"Two strangers mysteriously begin switching bodies across distance and time.",
+trailer:"https://www.youtube.com/results?search_query=Your+Name+official+trailer"
+},
+
+{
+id:10,
+title:"Black Clover",
+genre:["Action","Fantasy","Shounen"],
+score:8.1,
+episodes:170,
+image:"https://cdn.myanimelist.net/images/anime/2/88336.jpg",
+description:"A boy without magic power fights to become the Wizard King.",
+trailer:"https://www.youtube.com/results?search_query=Black+Clover+official+trailer"
+},
+
+{
+id:11,
+title:"Blue Lock",
+genre:["Action","Shounen"],
+score:8.3,
+episodes:38,
+image:"https://cdn.myanimelist.net/images/anime/1258/136157.jpg",
+description:"Japan creates an extreme football project to produce the world's greatest striker.",
+trailer:"https://www.youtube.com/results?search_query=Blue+Lock+official+trailer"
+},
+
+{
+id:12,
+title:"Chainsaw Man",
+genre:["Action","Fantasy"],
+score:8.4,
+episodes:12,
+image:"https://cdn.myanimelist.net/images/anime/1806/126216.jpg",
+description:"A young man merges with a devil and becomes a powerful devil hunter.",
+trailer:"https://www.youtube.com/results?search_query=Chainsaw+Man+official+trailer"
+}
+
+];
+
+
+/* =========================
+   STATE
+========================= */
+
+let currentPage = 1;
+let itemsPerPage = 6;
+let selectedGenre = "All";
+let searchQuery = "";
+let currentAnime = null;
+
+let favourites =
+JSON.parse(
+localStorage.getItem("otakuFavourites")
+) || [];
+
+
+/* =========================
+   DISPLAY
+========================= */
+
+function getFilteredAnime(){
+
+return animeList.filter(anime=>{
+
+const searchMatch =
+anime.title
+.toLowerCase()
+.includes(
+searchQuery.toLowerCase()
+);
+
+const genreMatch =
+selectedGenre === "All"
+||
+anime.genre.includes(selectedGenre);
+
+return searchMatch && genreMatch;
+
+});
+
+}
+
+
+function renderAnime(){
+
+const grid =
+document.getElementById("animeGrid");
+
+const filtered =
+getFilteredAnime();
+
+const start =
+(currentPage-1)
+*
+itemsPerPage;
+
+const pageItems =
+filtered.slice(
+start,
+start + itemsPerPage
+);
+
+grid.innerHTML="";
+
+if(pageItems.length === 0){
+
+grid.innerHTML=
+`
+<p style="
+grid-column:1/-1;
+text-align:center;
+padding:50px;
+color:#9a9aaa;
+">
+No anime found 😢
+</p>
+`;
+
+}
+
+pageItems.forEach(anime=>{
+
+const card =
+document.createElement("div");
+
+card.className="card";
+
+card.innerHTML=
+`
+<div class="poster">
+<img
+src="${anime.image}"
+alt="${anime.title}"
+loading="lazy"
+>
+</div>
+
+<div class="card-info">
+
+<div class="card-title">
+${anime.title}
+</div>
+
+<div class="card-meta">
+
+<span>
+📺 ${anime.episodes}
+</span>
+
+<span class="score">
+⭐ ${anime.score}
+</span>
+
+</div>
+
+</div>
+`;
+
+card.onclick=()=>openAnime(anime.id);
+
+grid.appendChild(card);
+
+});
+
+document
+.getElementById("resultCount")
+.textContent =
+filtered.length + " titles";
+
+renderPagination(filtered.length);
+
+}
+
+
+/* =========================
+   PAGINATION
+========================= */
+
+function renderPagination(total){
+
+const pagination =
+document.getElementById("pagination");
+
+pagination.innerHTML="";
+
+const totalPages =
+Math.ceil(
+total/itemsPerPage
+);
+
+const prev =
+document.createElement("button");
+
+prev.textContent="← Previous";
+
+prev.disabled =
+currentPage === 1;
+
+prev.onclick=()=>{
+
+if(currentPage>1){
+
+currentPage--;
+
+renderAnime();
+
+window.scrollTo({
+top:500,
+behavior:"smooth"
+});
+
+}
+
+};
+
+pagination.appendChild(prev);
+
+
+for(
+let i=1;
+i<=totalPages;
+i++
+){
+
+const btn =
+document.createElement("button");
+
+btn.textContent=i;
+
+if(
+i===currentPage
+){
+btn.classList.add("active");
+}
+
+btn.onclick=()=>{
+
+currentPage=i;
+
+renderAnime();
+
+window.scrollTo({
+top:500,
+behavior:"smooth"
+});
+
+};
+
+pagination.appendChild(btn);
+
+}
+
+
+const next =
+document.createElement("button");
+
+next.textContent="Next →";
+
+next.disabled =
+currentPage === totalPages
+||
+totalPages===0;
+
+next.onclick=()=>{
+
+if(
+currentPage<totalPages
+){
+
+currentPage++;
+
+renderAnime();
+
+window.scrollTo({
+top:500,
+behavior:"smooth"
+});
+
+}
+
+};
+
+pagination.appendChild(next);
+
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+document
+.getElementById("searchInput")
+.addEventListener(
+"input",
+function(){
+
+searchQuery =
+this.value;
+
+currentPage=1;
+
+document
+.getElementById("sectionTitle")
+.textContent =
+searchQuery
+?
+"Search Results"
+:
+"Trending Anime";
+
+renderAnime();
+
+}
+);
+
+
+/* =========================
+   GENRE FILTER
+========================= */
+
+document
+.querySelectorAll(".genre")
+.forEach(btn=>{
+
+btn.addEventListener(
+"click",
+()=>{
+
+document
+.querySelectorAll(".genre")
+.forEach(b=>
+b.classList.remove("active")
+);
+
+btn.classList.add("active");
+
+selectedGenre =
+btn.dataset.genre;
+
+currentPage=1;
+
+renderAnime();
+
+}
+);
+
+});
+
+
+/* =========================
+   MODAL
+========================= */
+
+function openAnime(id){
+
+currentAnime =
+animeList.find(
+anime=>anime.id===id
+);
+
+const modal =
+document.getElementById(
+"animeModal"
+);
+
+const isFav =
+favourites.includes(
+currentAnime.id
+);
+
+document
+.getElementById(
+"modalContent"
+)
+.innerHTML=
+`
+
+<img
+class="modal-poster"
+src="${currentAnime.image}"
+alt="${currentAnime.title}"
+>
+
+<div class="modal-info">
+
+<h1>
+${currentAnime.title}
+</h1>
+
+<p>
+⭐ ${currentAnime.score}
+&nbsp; • &nbsp;
+📺 ${currentAnime.episodes} Episodes
+</p>
+
+<div class="tags">
+
+${currentAnime.genre
+.map(
+g=>`<span class="tag">${g}</span>`
+)
+.join("")
+}
+
+</div>
+
+<p>
+${currentAnime.description}
+</p>
+
+<div class="action-row">
+
+<button
+class="watch-btn"
+onclick="showEpisodes()"
+>
+▶ Episodes
+</button>
+
+<a
+class="trailer-btn"
+href="${currentAnime.trailer}"
+target="_blank"
+>
+🎬 Trailer
+</a>
+
+<button
+class="trailer-btn"
+onclick="toggleFavourite(${currentAnime.id})"
+>
+${isFav ? "❤️ Saved" : "♡ Add to List"}
+</button>
+
+</div>
+
+<div
+class="episodes"
+id="episodesBox"
+style="display:none"
+>
+
+<h3>
+Episodes
+</h3>
+
+<div
+class="episode-list"
+id="episodeList"
+></div>
+
+</div>
+
+</div>
+`;
+
+modal.classList.add("show");
+
+document.body.style.overflow="hidden";
+
+}
+
+
+function closeModal(){
+
+document
+.getElementById("animeModal")
+.classList.remove("show");
+
+document.body.style.overflow="auto";
+
+}
+
+
+document
+.getElementById("animeModal")
+.addEventListener(
+"click",
+function(e){
+
+if(
+e.target===this
+){
+closeModal();
+}
+
+}
+);
+
+
+/* =========================
+   EPISODES
+========================= */
+
+function showEpisodes(){
+
+const box =
+document.getElementById(
+"episodesBox"
+);
+
+const list =
+document.getElementById(
+"episodeList"
+);
+
+box.style.display="block";
+
+list.innerHTML="";
+
+let total =
+Math.min(
+currentAnime.episodes,
+50
+);
+
+for(
+let i=1;
+i<=total;
+i++
+){
+
+const ep =
+document.createElement("button");
+
+ep.className="episode";
+
+ep.textContent=
+"Episode "+i;
+
+ep.onclick=()=>{
+
+alert(
+currentAnime.title
++
+" - Episode "
++
+i
++
+"\n\nAdd
